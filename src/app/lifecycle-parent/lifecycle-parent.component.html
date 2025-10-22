@@ -1,0 +1,7 @@
+<p>lifecycle-parent works!</p>
+
+<h2>Parent Component</h2>
+<button (click)="toggleChild()">Toggle Child</button>
+<button (click)="changeMessage()">Change Message</button>
+
+<app-lifecycle-child  *ngIf="showChild" [message]="message"></app-lifecycle-child>

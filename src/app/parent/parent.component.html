@@ -1,0 +1,11 @@
+<h2>Parent Component</h2>
+
+<app-child [message]="parentMessage" [productList]="products" (sendData)="handleChildData($event)"></app-child>
+
+<p><strong>Message from Child:</strong> {{ receivedMessage }}</p>
+
+<ul>
+  <li *ngFor="let item of receivedItems">{{ item.name }}</li>
+</ul>
+
+

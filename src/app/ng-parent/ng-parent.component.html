@@ -1,0 +1,36 @@
+<p>ng-parent works!</p>
+<app-ng-child>
+    <h3 #title>hi hello there</h3>
+</app-ng-child>
+<button (click)="onClick()">click me</button>
+
+<ng-container *ngIf="show">
+    <p>example of ng container</p>
+    <p>hi there</p>
+</ng-container>
+
+<div  *ngIf="visible; else showtemplate">
+    <p>hello world</p>
+    <p>hi there</p>
+</div>
+
+<ng-template #showtemplate>
+    shows ng template content
+</ng-template>
+
+<ng-template #showTemplateOutlet>
+    shows ng template outlet with ngcontainer
+</ng-template>
+
+<div  *ngTemplateOutlet="showtemplate">
+    <p>hello world</p>
+    <p>hi there</p>
+</div>
+<div  *ngTemplateOutlet="showtemplate">
+    <p>hello world</p> 
+    <p>hi there</p>
+</div>
+
+<ng-container *ngTemplateOutlet="isShow ? showtemplate : showTemplateOutlet"></ng-container>
+
+

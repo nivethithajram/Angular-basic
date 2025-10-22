@@ -1,0 +1,16 @@
+    <h2>Post Manager</h2>
+
+    <form (ngSubmit)="onSubmit()">
+      <input [(ngModel)]="post.title" name="title" placeholder="Title" required />
+      <textarea [(ngModel)]="post.body" name="body" placeholder="Body" required></textarea>
+      <button type="submit">{{ post.id ? 'Update' : 'Add' }}</button>
+    </form>
+
+    <ul>
+      <li *ngFor="let p of posts">
+        <strong>{{ p.title }}</strong>
+        <p>{{ p.body }}</p>
+        <button (click)="editPost(p)">Edit</button>
+        <button (click)="deletePost(p.id!)">Delete</button>
+      </li>
+    </ul>

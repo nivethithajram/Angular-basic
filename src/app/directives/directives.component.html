@@ -1,0 +1,25 @@
+<p>directives works!</p>
+
+<p *ngIf="show">hi</p>
+
+<li *ngFor="let i of items">
+    {{i.name}}
+</li>
+
+<div [ngSwitch]="status">
+  <p *ngSwitchCase="'online'">User is online</p>
+  <p *ngSwitchCase="'offline'">User is offline</p>
+  <p *ngSwitchDefault>Unknown status</p>
+</div>  
+
+<p [ngStyle]="{color:'blue'}">text</p>
+
+<p [ngClass]="{'highlight': isActive}">text</p>
+
+<p appHighlight>color change on mouse enter</p>
+
+<button appHighlight>change style on click</button>
+
+<button appHighlight >click me</button>
+
+

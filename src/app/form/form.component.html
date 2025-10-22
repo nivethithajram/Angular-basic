@@ -1,0 +1,6 @@
+    <h2>Edit Profile</h2>
+    <input [(ngModel)]="name" placeholder="Enter your name" />
+    <br />
+    <button (click)="save()">Save</button>
+    <p *ngIf="isDirty">You have unsaved changes.</p>
+    <button (click)="gotoHome()">Go to Home</button>

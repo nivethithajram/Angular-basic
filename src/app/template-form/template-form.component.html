@@ -1,0 +1,64 @@
+<form #userForm="ngForm" (ngSubmit)="submitForm(userForm)">
+  <!-- Name -->
+  <label>Name:</label>
+  <input name="name" [(ngModel)]="user.name" required minlength="3" #name="ngModel" />
+  <div *ngIf="name.invalid && name.touched">
+    <small *ngIf="name.errors?.['required']">Name is required</small>
+    <small *ngIf="name.errors?.['minlength']">Minimum 3 characters</small>
+  </div>
+
+  <!-- Email -->
+  <label>Email:</label>
+  <input name="email" [(ngModel)]="user.email" required email #emails="ngModel" />
+  <div *ngIf="emails.invalid && emails.touched">
+    <small *ngIf="emails.errors?.['required']">Email is required</small>
+    <small *ngIf="emails.errors?.['email']">Enter a valid email</small>
+  </div>
+
+  <!-- Gender -->
+  <label>Gender:</label>
+  <label><input type="radio" name="gender" [(ngModel)]="user.gender" value="male" required #gender="ngModel" /> Male</label>
+  <label><input type="radio" name="gender" [(ngModel)]="user.gender" value="female" #gender="ngModel" /> Female</label>
+  <div *ngIf="(gender.invalid && gender.touched) || (userForm.submitted && !user.gender)">
+    <small *ngIf="gender.errors?.['required'] || !user.gender">Gender is required</small>
+  </div>
+
+  <!-- Country -->
+  <label>Country:</label>
+  <select name="country" [(ngModel)]="user.country" required #country="ngModel">
+    <option value="">Select Country</option>
+    <option *ngFor="let c of countries" [value]="c">{{ c }}</option>
+  </select>
+  <div *ngIf="(country.invalid && country.touched) || (userForm.submitted && !user.country)">
+    <small *ngIf="country.errors?.['required'] || !user.country">Country is required</small>
+  </div>
+
+  <!-- Password -->
+  <label>Password:</label>
+  <input name="password" [(ngModel)]="user.password" required minlength="6" #password="ngModel" />
+  <div *ngIf="password.invalid && password.touched">
+    <small *ngIf="password.errors?.['required']">Password is required</small>
+    <small *ngIf="password.errors?.['minlength']">Minimum 6 characters</small>
+  </div>
+
+  <!-- Confirm Password -->
+  <label>Confirm Password:</label>
+  <input name="confirmPassword" [(ngModel)]="user.confirmPassword" required [pattern]="user.password" #confirm="ngModel" />
+  <div *ngIf="confirm.invalid && confirm.touched">
+    <small *ngIf="confirm.errors?.['required']">Confirm Password is required</small>
+    <small *ngIf="confirm.errors?.['pattern']">Passwords must match</small>
+  </div>
+
+  <!-- Accept Terms -->
+  <label>
+    <input type="checkbox" name="terms" [(ngModel)]="user.terms" required #terms="ngModel" />
+    I agree to the terms and conditions
+  </label>
+  <div *ngIf="(terms.invalid && terms.touched) || (userForm.submitted && !user.terms)">
+    <small *ngIf="terms.errors?.['required'] || !user.terms">You must accept the terms</small>
+  </div>
+
+  <br />
+  <button [disabled]="userForm.invalid">Submit</button>
+  <button type="button" (click)="resetForm(userForm)">Reset</button>
+</form>

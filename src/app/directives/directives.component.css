@@ -1,0 +1,12 @@
+.highlight{
+    color: green;
+}
+
+.active {
+  border: 10px solid red;
+  background-color: blue;
+}
+
+.btcolor{
+    color: orange;
+}

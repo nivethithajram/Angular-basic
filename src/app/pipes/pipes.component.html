@@ -1,0 +1,13 @@
+<p>pipes works!</p>
+<p>{{'nivi' | uppercase}}</p>
+
+
+<button (click)="addArray()">Mutate</button>
+<button (click)="addItems()">Replace</button>
+
+<p>Pure Pipe:</p>
+{{fruits | addPureArray}}
+
+<p>Impure Pipe:</p>
+{{fruits | addImpureArray}}
+

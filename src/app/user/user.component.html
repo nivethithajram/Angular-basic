@@ -1,0 +1,5 @@
+<p>user works!</p>
+
+      <li *ngFor="let user of users" (click)="goToUser(user.id)">
+        {{ user.name }}
+      </li>
